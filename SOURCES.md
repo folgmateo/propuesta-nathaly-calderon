@@ -1,6 +1,6 @@
 # Fuentes de cada dato del sitio
 
-Propuesta de sitio web para Nathaly Calderón Professional Beauty (NC Professional Beauty / NC Studio), estudio de belleza y academia en Chiquimula, Guatemala. Todo el contenido sale de fuentes públicas consultadas el 2026-12-02. No hay precios, reseñas, testimonios, cifras, años de experiencia, certificaciones ni nombres de cursos.
+Propuesta de sitio web para Nathaly Calderón Professional Beauty (NC Professional Beauty / NC Studio), estudio de belleza y academia en Chiquimula, Guatemala. Todo el contenido sale de fuentes públicas consultadas el 2026-12-02. Las fotos marcadas "Foto de ejemplo" son imágenes ilustrativas generadas para esta propuesta; no son trabajos del estudio. No hay precios, reseñas, testimonios, cifras, años de experiencia, certificaciones ni nombres de cursos.
 
 ## Fuentes
 
@@ -24,7 +24,7 @@ Propuesta de sitio web para Nathaly Calderón Professional Beauty (NC Profession
 | Correo ntycalderon9419@gmail.com | Directorio CCG |
 | Horario: lun–vie 9:00–18:00, sáb 9:00–13:00, dom cerrado | Google Maps (2026-12-02); se muestra con "Horario según Google · confirma por WhatsApp antes de tu visita" porque otra fuente indica otro horario |
 | Instagram, Facebook, Facebook NC Studio, TikTok | pro.makeup y las URLs del brief |
-| Descripciones cortas de cada servicio ("Diseño de la forma de tus cejas…", etc.) | Texto propio de la propuesta: describe el servicio en términos neutrales, sin promesas ni datos nuevos |
+| Descripciones cortas de cada servicio ("Diseño de la forma de tus cejas…", etc.) y textos de la sección "Un estudio para tu mirada" | Texto propio de la propuesta: describe el servicio y el negocio en términos neutrales, sin promesas ni datos nuevos |
 | "Precios y disponibilidad por WhatsApp", "Pregunta por los próximos cursos por WhatsApp" | Decisión de la propuesta |
 
 ## Qué se omitió a propósito
@@ -37,9 +37,10 @@ Propuesta de sitio web para Nathaly Calderón Professional Beauty (NC Profession
 
 ## Nota sobre las imágenes
 
-- **Reales:** el logo (`assets/img/logo-nc.webp`, en la cabecera y el pie, sobre un fondo #EBDDD4 para que se funda) y la foto de antes y después de cejas (`assets/img/cejas-antes-despues.webp`, de su perfil público de Google, con el pie "Trabajo real · foto de su perfil público").
-- **Decoración propia:** el monograma "NC" grande del hero es un SVG de trazo fino dibujado para la propuesta (`aria-hidden`), no es el logo.
-- **Ejemplo:** los cinco paneles de servicios llevan un recuadro con el texto visible "Foto de ejemplo". No hay fotos de stock ni imágenes generadas.
+- **Reales:** el logo (`assets/img/logo-nc.webp`, en la cabecera y el pie sobre un círculo #EBDDD4 para que se funda) y la foto de antes y después de cejas (`assets/img/cejas-antes-despues.webp`, de su perfil público de Google), que tiene sección propia con el pie "Trabajo real · foto de su perfil público" y también aparece en la galería 3D.
+- **Fotos de ejemplo (generadas):** `assets/img/ej/` (estudio, cejas, pestañas, microblading, maquillaje, academia, hilo, herramientas). Las fotos marcadas "Foto de ejemplo" son imágenes ilustrativas generadas para esta propuesta; no son trabajos del estudio. Cada archivo trae la etiqueta incrustada en la esquina inferior izquierda y, además, cada uso en el HTML lleva un rótulo visible "Foto de ejemplo". En la galería 3D se usan como texturas completas (sin recortar la etiqueta) y la sección indica "Galería con fotos de ejemplo; la de antes y después es trabajo real". Ningún rostro generado representa a Nathaly ni a clientas reales. La misma nota está en el pie del sitio.
+- **Decoración propia:** el monograma "NC" de trazo fino (SVG en el hero, el preloader y el pie; en tubos dorados 3D en la galería) es un dibujo de la propuesta, no el logo oficial.
+- No hay fotos de stock.
 
 ## Mapa
 

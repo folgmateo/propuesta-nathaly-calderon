@@ -4,24 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>
-/* Modo JS y modo movimiento; se retiran si main.js no arranca en 4 s. */
+/* Modo JS y modo movimiento. Si main.js no arranca en 4 s se retiran y todo queda visible. */
 (function(){var h=document.documentElement;h.classList.remove('no-js');h.classList.add('js');
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('fx');}
 setTimeout(function(){if(!h.hasAttribute('data-app')){h.classList.remove('js','fx');}},4000);})();
 </script>
-<title>Nathaly Calderón Professional Beauty · Estudio de belleza y academia en Chiquimula</title>
-<meta name="description" content="Nathaly Calderón Professional Beauty (NC Professional Beauty): diseño de cejas, depilación con hilo, microblading, extensión de pestañas y maquillaje profesional en Chiquimula. Propuesta de sitio web de demostración.">
+<title>Nathaly Calderón Professional Beauty · Cejas, pestañas, maquillaje y academia en Chiquimula</title>
+<meta name="description" content="Nathaly Calderón Professional Beauty (NC Professional Beauty): diseño de cejas, depilación con hilo, microblading, extensión de pestañas, maquillaje profesional y academia de belleza en Chiquimula. Propuesta de sitio web de demostración.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#EBDDD4">
+<meta name="theme-color" content="#2A211E">
 <meta property="og:title" content="Nathaly Calderón Professional Beauty · Chiquimula">
-<meta property="og:description" content="Estudio de belleza y academia en Chiquimula, Guatemala.">
+<meta property="og:description" content="Estudio de belleza y academia en la zona 1 de Chiquimula, Guatemala.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_GT">
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/img/ej/estudio-1280.webp" imagesrcset="assets/img/ej/estudio-640.webp 640w, assets/img/ej/estudio-1280.webp 1280w" imagesizes="100vw">
 <link rel="stylesheet" href="assets/css/styles.css">
+<script type="importmap">{"imports":{"three":"./assets/js/vendor/three.module.min.js"}}</script>
 <script src="assets/js/gsap.min.js" defer></script>
 <script src="assets/js/ScrollTrigger.min.js" defer></script>
 <script src="assets/js/lenis.min.js" defer></script>
@@ -31,7 +33,17 @@ setTimeout(function(){if(!h.hasAttribute('data-app')){h.classList.remove('js','f
 
 <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8Zm-3.6 4.5c-.2 0-.5 0-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.8 2.2.9 2.6.7 3.1.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.7-.4l-2-1c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.5-.4-.4-.6-.4Z"/></symbol>
+  <symbol id="i-nc" viewBox="0 0 420 300"><path d="M40 256V38L196 256V38"/><path d="M380 64A112 112 0 0 0 196 150A112 112 0 0 0 380 236"/></symbol>
 </svg>
+
+<div class="loader" aria-hidden="true">
+  <svg class="loader-mono" viewBox="0 0 420 300" focusable="false">
+    <path class="lm lm-1" d="M40 256V38"/>
+    <path class="lm lm-2" d="M40 38L196 256"/>
+    <path class="lm lm-3" d="M196 256V38"/>
+    <path class="lm lm-4" d="M380 64A112 112 0 0 0 196 150A112 112 0 0 0 380 236"/>
+  </svg>
+</div>
 
 <a class="skip" href="#contenido">Saltar al contenido</a>
 
@@ -44,8 +56,9 @@ setTimeout(function(){if(!h.hasAttribute('data-app')){h.classList.remove('js','f
   <nav class="nav" aria-label="Principal">
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span aria-hidden="true"></span></button>
     <ul class="nav-links" id="menu">
+      <li><a href="#estudio">Estudio</a></li>
       <li><a href="#servicios">Servicios</a></li>
-      <li><a href="#cejas">Cejas</a></li>
+      <li><a href="#cejas">Trabajo real</a></li>
       <li><a href="#academia">Academia</a></li>
       <li><a href="#visita">Visítanos</a></li>
     </ul>
@@ -55,121 +68,149 @@ setTimeout(function(){if(!h.hasAttribute('data-app')){h.classList.remove('js','f
 <main id="contenido" tabindex="-1">
 
   <section class="hero" id="inicio" aria-labelledby="hero-title">
-    <div class="hero-mono" aria-hidden="true">
-      <svg class="mono" viewBox="0 0 420 300" focusable="false">
-        <g class="mono-echo">
-          <path d="M48 264V46L204 264V46"/>
-          <path d="M388 72A112 112 0 1 0 388 244"/>
-        </g>
-        <g class="mono-main">
-          <path class="seg seg-a" d="M40 256V38"/>
-          <path class="seg seg-b" d="M40 38L196 256"/>
-          <path class="seg seg-c" d="M196 256V38"/>
-          <path class="seg seg-d" d="M380 64A112 112 0 0 0 196 150"/>
-          <path class="seg seg-e" d="M196 150A112 112 0 0 0 380 236"/>
-        </g>
-      </svg>
-    </div>
+    <figure class="hero-media">
+      <div class="hero-img" data-depth="photo">
+        <img src="assets/img/ej/estudio-1280.webp" srcset="assets/img/ej/estudio-640.webp 640w, assets/img/ej/estudio-1280.webp 1280w" sizes="100vw" width="1280" height="720" alt="Foto de ejemplo: cabina de un estudio de belleza con camilla, espejo de arco y paredes nude." fetchpriority="high">
+      </div>
+      <figcaption class="ex ex-hero">Foto de ejemplo</figcaption>
+    </figure>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <svg class="hero-mono" data-depth="mono" viewBox="0 0 420 300" aria-hidden="true" focusable="false"><use href="#i-nc"/></svg>
     <div class="hero-copy">
-      <p class="brand-line">Nathaly Calderón · Professional Beauty</p>
+      <p class="brand-line"><span>Nathaly Calderón</span><span class="dot"> · </span><span>Professional Beauty</span></p>
       <h1 class="hero-title" id="hero-title">
         <span class="line"><span>Cejas, pestañas</span></span>
-        <span class="line"><span>y maquillaje</span></span>
+        <span class="line"><span><em>y maquillaje</em></span></span>
         <span class="line"><span>en Chiquimula</span></span>
       </h1>
-      <p class="hero-lead">Estudio de belleza y academia en la zona 1 de Chiquimula. Agenda tu cita por WhatsApp.</p>
+      <p class="hero-lead">Estudio de belleza y academia en la zona 1. Tu cita, por WhatsApp.</p>
       <div class="hero-actions">
-        <a class="btn btn-dark btn-lg" href="https://wa.me/50233210125?text=Hola%2C%20vi%20la%20propuesta%20de%20su%20sitio%20web%20y%20quisiera%20agendar%20una%20cita" target="_blank" rel="noopener" aria-label="Agendar cita por WhatsApp (se abre en otra pestaña)"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Agendar por WhatsApp</a>
-        <a class="btn btn-line" href="#servicios">Ver servicios</a>
+        <a class="btn btn-gold btn-lg" href="https://wa.me/50233210125?text=Hola%2C%20vi%20la%20propuesta%20de%20su%20sitio%20web%20y%20quisiera%20agendar%20una%20cita" target="_blank" rel="noopener" aria-label="Agendar cita por WhatsApp (se abre en otra pestaña)"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Agendar por WhatsApp</a>
+        <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
       </div>
+    </div>
+  </section>
+
+  <section class="studio" id="estudio" aria-labelledby="studio-title">
+    <div class="studio-copy">
+      <h2 id="studio-title">Un estudio para tu mirada</h2>
+      <p class="studio-lead">Nathaly Calderón Professional Beauty es estudio de belleza y academia en Chiquimula. Aquí se diseñan cejas, se aplican pestañas y se maquilla para tus ocasiones.</p>
+      <p>También la conoces como NC Professional Beauty; su página de estudio en Facebook es NC Studio.</p>
+    </div>
+    <div class="studio-art">
+      <figure class="card3d card-a" data-speed="-8">
+        <div class="card3d-in">
+          <img src="assets/img/ej/herramientas-640.webp" srcset="assets/img/ej/herramientas-640.webp 640w, assets/img/ej/herramientas-864.webp 864w" sizes="(min-width: 900px) 30vw, 60vw" width="640" height="853" alt="Foto de ejemplo: pinceles, pinzas y pomada para cejas sobre piedra clara." loading="lazy" decoding="async">
+        </div>
+        <figcaption class="ex">Foto de ejemplo</figcaption>
+      </figure>
+      <figure class="card3d card-b" data-speed="10">
+        <div class="card3d-in">
+          <img src="assets/img/ej/cejas-640.webp" srcset="assets/img/ej/cejas-640.webp 640w, assets/img/ej/cejas-1152.webp 1152w" sizes="(min-width: 900px) 28vw, 70vw" width="640" height="480" alt="Foto de ejemplo: primer plano de una ceja diseñada." loading="lazy" decoding="async">
+        </div>
+        <figcaption class="ex">Foto de ejemplo</figcaption>
+      </figure>
     </div>
   </section>
 
   <div class="marquee" aria-hidden="true">
-    <p class="marquee-track"><span>Cejas · Pestañas · Maquillaje · Academia ·</span> <span>Cejas · Pestañas · Maquillaje · Academia ·</span> <span>Cejas · Pestañas · Maquillaje · Academia ·</span></p>
+    <p class="marquee-track"><span>Cejas <i>·</i> Pestañas <i>·</i> Maquillaje <i>·</i> Academia <i>·</i></span><span>Cejas <i>·</i> Pestañas <i>·</i> Maquillaje <i>·</i> Academia <i>·</i></span><span>Cejas <i>·</i> Pestañas <i>·</i> Maquillaje <i>·</i> Academia <i>·</i></span></p>
   </div>
-  <p class="sr-only">Cejas, pestañas, maquillaje y academia.</p>
 
-  <section class="services" id="servicios" aria-labelledby="serv-title">
-    <div class="services-pin">
-      <div class="services-intro">
-        <h2 id="serv-title">Servicios</h2>
-        <p>Cinco servicios del estudio. Precios y disponibilidad por WhatsApp.</p>
-        <ol class="services-index" aria-hidden="true">
-          <li>Diseño y perfección de cejas</li>
-          <li>Depilación con hilo</li>
-          <li>Microblading</li>
-          <li>Extensión de pestañas</li>
-          <li>Maquillaje profesional</li>
-        </ol>
-      </div>
-      <div class="stage">
-        <article class="panel">
-          <div class="ph" role="img" aria-label="Foto de ejemplo"><span>Foto de ejemplo</span></div>
-          <div class="panel-text">
-            <h3>Diseño y perfección de cejas</h3>
-            <p>Diseño de la forma de tus cejas y perfeccionamiento del contorno.</p>
-            <a class="panel-link" href="https://wa.me/50233210125?text=Hola%2C%20vi%20la%20propuesta%20de%20su%20sitio%20web%20y%20quisiera%20agendar%20una%20cita%20de%20dise%C3%B1o%20de%20cejas" target="_blank" rel="noopener" aria-label="Preguntar por diseño y perfección de cejas en WhatsApp (se abre en otra pestaña)">Preguntar por WhatsApp</a>
-          </div>
-        </article>
-        <article class="panel">
-          <div class="ph" role="img" aria-label="Foto de ejemplo"><span>Foto de ejemplo</span></div>
-          <div class="panel-text">
-            <h3>Depilación con hilo</h3>
-            <p>Retiro del vello con la técnica de hilo.</p>
-            <a class="panel-link" href="https://wa.me/50233210125?text=Hola%2C%20vi%20la%20propuesta%20de%20su%20sitio%20web%20y%20quisiera%20agendar%20una%20cita%20de%20depilaci%C3%B3n%20con%20hilo" target="_blank" rel="noopener" aria-label="Preguntar por depilación con hilo en WhatsApp (se abre en otra pestaña)">Preguntar por WhatsApp</a>
-          </div>
-        </article>
-        <article class="panel">
-          <div class="ph" role="img" aria-label="Foto de ejemplo"><span>Foto de ejemplo</span></div>
-          <div class="panel-text">
-            <h3>Microblading</h3>
-            <p>Cejas semipermanentes trazadas pelo a pelo.</p>
-            <a class="panel-link" href="https://wa.me/50233210125?text=Hola%2C%20vi%20la%20propuesta%20de%20su%20sitio%20web%20y%20quisiera%20agendar%20una%20cita%20de%20microblading" target="_blank" rel="noopener" aria-label="Preguntar por microblading en WhatsApp (se abre en otra pestaña)">Preguntar por WhatsApp</a>
-          </div>
-        </article>
-        <article class="panel">
-          <div class="ph" role="img" aria-label="Foto de ejemplo"><span>Foto de ejemplo</span></div>
-          <div class="panel-text">
-            <h3>Extensión de pestañas</h3>
-            <p>Extensiones aplicadas sobre tus pestañas naturales.</p>
-            <a class="panel-link" href="https://wa.me/50233210125?text=Hola%2C%20vi%20la%20propuesta%20de%20su%20sitio%20web%20y%20quisiera%20agendar%20una%20cita%20de%20extensi%C3%B3n%20de%20pesta%C3%B1as" target="_blank" rel="noopener" aria-label="Preguntar por extensión de pestañas en WhatsApp (se abre en otra pestaña)">Preguntar por WhatsApp</a>
-          </div>
-        </article>
-        <article class="panel">
-          <div class="ph" role="img" aria-label="Foto de ejemplo"><span>Foto de ejemplo</span></div>
-          <div class="panel-text">
-            <h3>Maquillaje profesional</h3>
-            <p>Maquillaje para tus eventos y ocasiones especiales.</p>
-            <a class="panel-link" href="https://wa.me/50233210125?text=Hola%2C%20vi%20la%20propuesta%20de%20su%20sitio%20web%20y%20quisiera%20agendar%20una%20cita%20de%20maquillaje" target="_blank" rel="noopener" aria-label="Preguntar por maquillaje profesional en WhatsApp (se abre en otra pestaña)">Preguntar por WhatsApp</a>
-          </div>
-        </article>
+  <section class="orbit" id="servicios" aria-labelledby="serv-title">
+    <div class="orbit-stage">
+      <canvas class="orbit-canvas" aria-hidden="true"></canvas>
+      <div class="orbit-ring" aria-hidden="true"></div>
+      <div class="orbit-veil" aria-hidden="true"></div>
+      <div class="orbit-ui">
+        <header class="orbit-head">
+          <h2 id="serv-title">Servicios</h2>
+          <p>Cinco servicios del estudio. Precios y disponibilidad por WhatsApp.</p>
+          <ol class="orbit-index" aria-hidden="true">
+            <li>Diseño y perfección de cejas</li>
+            <li>Depilación con hilo</li>
+            <li>Microblading</li>
+            <li>Extensión de pestañas</li>
+            <li>Maquillaje profesional</li>
+          </ol>
+        </header>
+        <div class="svc-list">
+          <article class="svc" data-i="0">
+            <figure class="svc-ph"><img src="assets/img/ej/cejas-640.webp" srcset="assets/img/ej/cejas-640.webp 640w, assets/img/ej/cejas-1152.webp 1152w" sizes="(min-width: 900px) 30vw, 90vw" width="640" height="480" alt="Foto de ejemplo: ceja diseñada en primer plano." loading="lazy" decoding="async" data-full="assets/img/ej/cejas-1152.webp"><figcaption class="ex">Foto de ejemplo</figcaption></figure>
+            <div class="svc-text">
+              <h3>Diseño y perfección de cejas</h3>
+              <p>Diseño de la forma de tus cejas y perfeccionamiento del contorno.</p>
+              <a class="svc-link" href="https://wa.me/50233210125?text=Hola%2C%20vi%20la%20propuesta%20de%20su%20sitio%20web%20y%20quisiera%20agendar%20una%20cita%20de%20dise%C3%B1o%20de%20cejas" target="_blank" rel="noopener" aria-label="Preguntar por diseño y perfección de cejas en WhatsApp (se abre en otra pestaña)">Preguntar por WhatsApp</a>
+            </div>
+          </article>
+          <article class="svc" data-i="1">
+            <figure class="svc-ph"><img src="assets/img/ej/hilo-640.webp" srcset="assets/img/ej/hilo-640.webp 640w, assets/img/ej/hilo-1152.webp 1152w" sizes="(min-width: 900px) 30vw, 90vw" width="640" height="480" alt="Foto de ejemplo: depilación de cejas con hilo." loading="lazy" decoding="async" data-full="assets/img/ej/hilo-1152.webp"><figcaption class="ex">Foto de ejemplo</figcaption></figure>
+            <div class="svc-text">
+              <h3>Depilación con hilo</h3>
+              <p>Retiro del vello con la técnica de hilo.</p>
+              <a class="svc-link" href="https://wa.me/50233210125?text=Hola%2C%20vi%20la%20propuesta%20de%20su%20sitio%20web%20y%20quisiera%20agendar%20una%20cita%20de%20depilaci%C3%B3n%20con%20hilo" target="_blank" rel="noopener" aria-label="Preguntar por depilación con hilo en WhatsApp (se abre en otra pestaña)">Preguntar por WhatsApp</a>
+            </div>
+          </article>
+          <article class="svc" data-i="2">
+            <figure class="svc-ph"><img src="assets/img/ej/microblading-640.webp" srcset="assets/img/ej/microblading-640.webp 640w, assets/img/ej/microblading-1152.webp 1152w" sizes="(min-width: 900px) 30vw, 90vw" width="640" height="480" alt="Foto de ejemplo: trazo de microblading en una ceja." loading="lazy" decoding="async" data-full="assets/img/ej/microblading-1152.webp"><figcaption class="ex">Foto de ejemplo</figcaption></figure>
+            <div class="svc-text">
+              <h3>Microblading</h3>
+              <p>Cejas semipermanentes trazadas pelo a pelo.</p>
+              <a class="svc-link" href="https://wa.me/50233210125?text=Hola%2C%20vi%20la%20propuesta%20de%20su%20sitio%20web%20y%20quisiera%20agendar%20una%20cita%20de%20microblading" target="_blank" rel="noopener" aria-label="Preguntar por microblading en WhatsApp (se abre en otra pestaña)">Preguntar por WhatsApp</a>
+            </div>
+          </article>
+          <article class="svc" data-i="3">
+            <figure class="svc-ph"><img src="assets/img/ej/pestanas-640.webp" srcset="assets/img/ej/pestanas-640.webp 640w, assets/img/ej/pestanas-1152.webp 1152w" sizes="(min-width: 900px) 30vw, 90vw" width="640" height="480" alt="Foto de ejemplo: aplicación de extensiones de pestañas con pinza." loading="lazy" decoding="async" data-full="assets/img/ej/pestanas-1152.webp"><figcaption class="ex">Foto de ejemplo</figcaption></figure>
+            <div class="svc-text">
+              <h3>Extensión de pestañas</h3>
+              <p>Extensiones aplicadas sobre tus pestañas naturales.</p>
+              <a class="svc-link" href="https://wa.me/50233210125?text=Hola%2C%20vi%20la%20propuesta%20de%20su%20sitio%20web%20y%20quisiera%20agendar%20una%20cita%20de%20extensi%C3%B3n%20de%20pesta%C3%B1as" target="_blank" rel="noopener" aria-label="Preguntar por extensión de pestañas en WhatsApp (se abre en otra pestaña)">Preguntar por WhatsApp</a>
+            </div>
+          </article>
+          <article class="svc" data-i="4">
+            <figure class="svc-ph"><img src="assets/img/ej/maquillaje-640.webp" srcset="assets/img/ej/maquillaje-640.webp 640w, assets/img/ej/maquillaje-864.webp 864w" sizes="(min-width: 900px) 30vw, 90vw" width="640" height="853" alt="Foto de ejemplo: retrato con maquillaje profesional en tonos cálidos." loading="lazy" decoding="async" data-full="assets/img/ej/maquillaje-864.webp"><figcaption class="ex">Foto de ejemplo</figcaption></figure>
+            <div class="svc-text">
+              <h3>Maquillaje profesional</h3>
+              <p>Maquillaje para tus eventos y ocasiones especiales.</p>
+              <a class="svc-link" href="https://wa.me/50233210125?text=Hola%2C%20vi%20la%20propuesta%20de%20su%20sitio%20web%20y%20quisiera%20agendar%20una%20cita%20de%20maquillaje" target="_blank" rel="noopener" aria-label="Preguntar por maquillaje profesional en WhatsApp (se abre en otra pestaña)">Preguntar por WhatsApp</a>
+            </div>
+          </article>
+        </div>
+        <p class="orbit-note">Galería con fotos de ejemplo; la de antes y después es trabajo real.</p>
+        <div class="orbit-progress" aria-hidden="true"><span></span></div>
       </div>
     </div>
   </section>
 
-  <section class="brows" id="cejas" aria-labelledby="cejas-title">
-    <figure class="brows-figure">
+  <section class="real" id="cejas" aria-labelledby="cejas-title">
+    <figure class="real-figure">
       <div class="frame">
         <img class="frame-img" src="assets/img/cejas-antes-despues.webp" alt="Antes y después de un trabajo de cejas: arriba, la ceja ya diseñada y definida; abajo, la ceja antes, escasa. Texto en la imagen: Cambios espectaculares." width="720" height="1280" loading="lazy" decoding="async">
         <span class="frame-mask" aria-hidden="true"></span>
       </div>
       <figcaption>Trabajo real · foto de su perfil público</figcaption>
     </figure>
-    <div class="brows-copy">
+    <div class="real-copy">
+      <p class="kicker">Trabajo real</p>
       <h2 id="cejas-title">Cejas, del diseño al microblading</h2>
-      <p>Tres de los cinco servicios del estudio son para tus cejas: diseño y perfección, depilación con hilo y microblading.</p>
+      <p class="real-lead">Tres de los cinco servicios del estudio son para tus cejas: diseño y perfección, depilación con hilo y microblading.</p>
       <p>Cuéntanos qué buscas por WhatsApp y te orientamos sobre cuál va contigo.</p>
       <a class="btn btn-dark" href="https://wa.me/50233210125?text=Hola%2C%20vi%20la%20propuesta%20de%20su%20sitio%20web%20y%20quisiera%20agendar%20una%20cita%20para%20mis%20cejas" target="_blank" rel="noopener" aria-label="Preguntar por cejas en WhatsApp (se abre en otra pestaña)"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Preguntar por cejas</a>
     </div>
   </section>
 
   <section class="academy" id="academia" aria-labelledby="acad-title">
-    <div class="academy-inner">
+    <figure class="academy-media">
+      <div class="academy-img">
+        <img src="assets/img/ej/academia-1280.webp" srcset="assets/img/ej/academia-640.webp 640w, assets/img/ej/academia-1280.webp 1280w" sizes="100vw" width="1280" height="720" alt="Foto de ejemplo: alumnas practicando en una mesa de trabajo de academia de belleza." loading="lazy" decoding="async">
+      </div>
+      <figcaption class="ex">Foto de ejemplo</figcaption>
+    </figure>
+    <div class="academy-card">
       <h2 id="acad-title">Academia de belleza</h2>
       <span class="rule" aria-hidden="true"></span>
       <p>Además del estudio, Nathaly Calderón Professional Beauty es academia de belleza en Chiquimula.</p>
-      <a class="btn btn-line" href="https://wa.me/50233210125?text=Hola%2C%20vi%20la%20propuesta%20de%20su%20sitio%20web%20y%20quisiera%20informaci%C3%B3n%20sobre%20los%20pr%C3%B3ximos%20cursos%20de%20la%20academia" target="_blank" rel="noopener" aria-label="Preguntar por los próximos cursos por WhatsApp (se abre en otra pestaña)"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Pregunta por los próximos cursos por WhatsApp</a>
+      <a class="btn btn-gold" href="https://wa.me/50233210125?text=Hola%2C%20vi%20la%20propuesta%20de%20su%20sitio%20web%20y%20quisiera%20informaci%C3%B3n%20sobre%20los%20pr%C3%B3ximos%20cursos%20de%20la%20academia" target="_blank" rel="noopener" aria-label="Preguntar por los próximos cursos por WhatsApp (se abre en otra pestaña)"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Pregunta por los próximos cursos por WhatsApp</a>
     </div>
   </section>
 
@@ -209,17 +250,21 @@ setTimeout(function(){if(!h.hasAttribute('data-app')){h.classList.remove('js','f
 </main>
 
 <footer class="site-foot">
-  <img src="assets/img/logo-nc.webp" alt="Nathaly Calderón Professional Beauty" width="280" height="280" loading="lazy">
-  <div class="foot-text">
-    <p>Nathaly Calderón Professional Beauty, también NC Professional Beauty. Su página de estudio en Facebook es NC Studio.</p>
-    <ul class="socials">
-      <li><a href="https://www.instagram.com/ncprofessionalbeautygt/" target="_blank" rel="noopener">Instagram</a></li>
-      <li><a href="https://www.facebook.com/NCProfessionalBeautyChiquimula" target="_blank" rel="noopener">Facebook</a></li>
-      <li><a href="https://www.facebook.com/995996520489343/" target="_blank" rel="noopener">NC Studio en Facebook</a></li>
-      <li><a href="https://www.tiktok.com/@ncprofessionalbeauty" target="_blank" rel="noopener">TikTok</a></li>
-    </ul>
-    <p class="small"><a href="mailto:ntycalderon9419@gmail.com">ntycalderon9419@gmail.com</a> · <a href="tel:+50233210125">+502 3321-0125</a></p>
-    <p class="small">Propuesta de sitio web · demostración. No es el sitio oficial del negocio.</p>
+  <svg class="foot-mono" viewBox="0 0 420 300" aria-hidden="true" focusable="false"><use href="#i-nc"/></svg>
+  <div class="foot-grid">
+    <img class="foot-logo" src="assets/img/logo-nc.webp" alt="Nathaly Calderón Professional Beauty" width="280" height="280" loading="lazy">
+    <div class="foot-text">
+      <p>Nathaly Calderón Professional Beauty, también NC Professional Beauty. Su página de estudio en Facebook es NC Studio.</p>
+      <ul class="socials">
+        <li><a href="https://www.instagram.com/ncprofessionalbeautygt/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.facebook.com/NCProfessionalBeautyChiquimula" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.facebook.com/995996520489343/" target="_blank" rel="noopener">NC Studio en Facebook</a></li>
+        <li><a href="https://www.tiktok.com/@ncprofessionalbeauty" target="_blank" rel="noopener">TikTok</a></li>
+      </ul>
+      <p class="small"><a href="mailto:ntycalderon9419@gmail.com">ntycalderon9419@gmail.com</a> · <a href="tel:+50233210125">+502 3321-0125</a></p>
+      <p class="small">Las fotos marcadas “Foto de ejemplo” son imágenes ilustrativas generadas para esta propuesta; no son trabajos del estudio.</p>
+      <p class="small">Propuesta de sitio web · demostración. No es el sitio oficial del negocio.</p>
+    </div>
   </div>
 </footer>
 
